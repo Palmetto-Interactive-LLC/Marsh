@@ -135,5 +135,5 @@ placeholder snapshot name replaced by the real registered one.
   image uses the `-cudnn-runtime-` base, not `-devel`. If a workflow compiles
   CUDA kernels from source rather than installing prebuilt wheels, this base
   needs to change.
-- **Not reproduced from `daytonaio/sandbox`:** `claude-code` is not baked
-  into `Dockerfile.gpu`. Add it only if a GPU workflow actually needs it.
+- **Not reproduced from `daytonaio/sandbox`:** non-CI interactive CLI extras are not baked
+  into `Dockerfile.gpu`. Add extra tools only if a GPU workflow actually needs them.

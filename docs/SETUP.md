@@ -84,24 +84,14 @@ without becoming a required approval gate.
 6. Verify manual review still works by commenting `@codex review` on the
    trivial pull request in step 8.
 
-### Path B: Claude Workflow, OAuth, WIF, Or OpenAI Alternative
+### Path B: OpenAI Action Alternative
 
-Use this path only when Codex automatic review is not available for the repo.
-The committed `.github/workflows/ai-review.yml` is advisory and fork-safe.
+Use this path only when Codex cloud automatic review is not available for the repo.
 
-1. Set repository variable `AI_REVIEW_PROVIDER=claude` to opt into the
-   committed workflow. Without that variable, the workflow skips so Path A can
-   be the no-secret default.
-2. Default within Path B: run `claude setup-token` locally and store the resulting
-   subscription OAuth token as repository secret `CLAUDE_CODE_OAUTH_TOKEN`.
-3. More secure alternative: configure Anthropic Workload Identity Federation,
-   remove the OAuth token line from the workflow, add job permission
-   `id-token: write`, and set the Anthropic organization and federation rule
-   inputs documented in the workflow.
-4. OpenAI alternative: use the commented `openai/codex-action` path with
-   `OPENAI_API_KEY` only if the repository owner explicitly opts into
-   API-key billing or has an already-owned self-hosted Codex path.
-5. Keep the AI review job out of required status checks by default. The gate is
+1. Configure an advisory `openai/codex-action` workflow with `OPENAI_API_KEY`
+   only if the repository owner explicitly opts into API-key billing or has an
+   already-owned self-hosted Codex path.
+2. Keep the AI review job out of required status checks by default. The gate is
    required conversation-thread resolution plus the required CI/security checks.
 
 ## 5. Configure OIDC For Deploys
@@ -167,7 +157,6 @@ artifact type.
 Use repository variables for defaults and environment-level variables for
 environment-specific deploy configuration:
 
-- `AI_REVIEW_PROVIDER`, optional; set to `claude` only when using Path B.
 - `DEPLOY_TARGET_TYPE`: `eks`, `aws`, or `self-hosted` as the default target.
 - `AWS_REGION`
 - `AWS_DEPLOY_ROLE_ARN`
@@ -178,7 +167,6 @@ environment-specific deploy configuration:
 
 Use secrets only for values that cannot use OIDC or OAuth:
 
-- `CLAUDE_CODE_OAUTH_TOKEN`, only for the committed Claude review workflow.
 - `OPENAI_API_KEY`, only for the explicitly opted-in OpenAI review alternative.
 - Third-party deploy tokens that do not support OIDC.
 
