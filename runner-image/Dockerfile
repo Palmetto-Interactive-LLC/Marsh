@@ -1,6 +1,6 @@
 # Marsh runner - universal GitHub Actions self-hosted runner for Daytona sandboxes.
 #
-# Base (daytonaio/sandbox) already ships git, gh, node 20, claude-code — do NOT
+# Base (daytonaio/sandbox) already ships git, gh, and node 20 — do NOT
 # reinstall them. We add: the GitHub Actions runner (core), go + rust + sccache,
 # docker/buildx, a pre-seeded RUNNER_TOOL_CACHE (fixes setup-python on Debian —
 # setup-python on Debian), the scanners our workflows run (best-effort), and the cache

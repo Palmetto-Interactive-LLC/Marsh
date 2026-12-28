@@ -22,8 +22,8 @@
 #
 # Because we start from an Ubuntu 22.04 CUDA image instead of daytonaio/sandbox,
 # none of git/gh/node20/the `daytona` user/docker are present — every one of
-# them is installed explicitly below (daytonaio/sandbox's own extras, e.g.
-# claude-code, are NOT reproduced; add them only if a GPU workflow needs them).
+# them is installed explicitly below (daytonaio/sandbox's own interactive CLI extras
+# are NOT reproduced; add them only if a GPU workflow needs them).
 #
 # linux/amd64 only (matches runner-image/Dockerfile and the CUDA tag above).
 #
